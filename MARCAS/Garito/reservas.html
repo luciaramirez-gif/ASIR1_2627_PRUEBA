@@ -25,7 +25,7 @@
     flex-direction: column;
   }
 
-  h1, h2, h3, h4, .navbar-brand {
+  h1, h2, .navbar-brand {
     font-family: 'Montserrat', sans-serif;
     letter-spacing: 2px;
   }
@@ -48,25 +48,6 @@
   .btn-dorado:hover {
     background-color: #f0c75e;
     color: #161513;
-  }
-
-  .form-control,
-  .form-select {
-    background-color: #161513;
-    border-color: #495057;
-    color: var(--texto-claro);
-  }
-
-  .form-control:focus,
-  .form-select:focus {
-    background-color: #161513;
-    border-color: var(--dorado);
-    color: var(--texto-claro);
-    box-shadow: 0 0 0 0.2rem rgba(224, 179, 65, 0.2);
-  }
-
-  .form-control::placeholder {
-    color: #9e988c;
   }
 
   footer {
@@ -95,127 +76,63 @@
 </nav>
 
 <main class="container py-5">
-  <div class="text-center mb-5">
-    <h1 class="texto-dorado mb-2">RESERVA TU SITIO</h1>
-    <p class="text-light mx-auto mb-0" style="max-width: 660px;">
-      Pide mesa o hueco en barra para una tarde de cervezas o asegura tu plaza para despedir el año con nosotros.
+  <div class="text-center mb-4">
+    <h1 class="texto-dorado mb-2">RESERVAS</h1>
+    <p class="text-light mx-auto" style="max-width: 600px;">
+      Déjanos tus datos y te guardamos sitio para tomar algo o para la noche del 31.
     </p>
   </div>
 
-  <div class="row g-4 align-items-stretch">
-    <!-- Formulario -->
-    <div class="col-lg-7">
-      <div class="seccion-oscura p-4 p-md-5 rounded border border-secondary h-100">
-        <h2 class="h4 texto-dorado mb-4">Datos de la reserva</h2>
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="seccion-oscura p-4 rounded border border-secondary">
+        <form action="#" method="post">
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control bg-dark text-light border-secondary" id="nombre" placeholder="Ej. Laura" required>
+          </div>
 
-        <form id="formReserva" novalidate>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label for="nombre" class="form-label small text-light">Nombre</label>
-              <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" required>
-            </div>
+          <div class="mb-3">
+            <label for="telefono" class="form-label">Teléfono</label>
+            <input type="tel" class="form-control bg-dark text-light border-secondary" id="telefono" placeholder="Ej. 600 123 456" required>
+          </div>
 
-            <div class="col-md-6">
-              <label for="contacto" class="form-label small text-light">Teléfono o correo</label>
-              <input type="text" class="form-control" id="contacto" placeholder="600 000 000 o correo@ejemplo.com" required>
-            </div>
-
-            <div class="col-md-6">
-              <label for="plan" class="form-label small text-light">Tipo de plan</label>
-              <select class="form-select" id="plan">
-                <option value="Nochevieja (31 de diciembre)" selected>Nochevieja (31 de diciembre)</option>
-                <option value="Tarde o noche habitual">Tarde o noche habitual</option>
-                <option value="Grupo para picoteo y rondas">Grupo para picoteo y rondas</option>
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label for="plan" class="form-label">Plan</label>
+              <select class="form-select bg-dark text-light border-secondary" id="plan">
+                <option selected>Nochevieja (31 dic)</option>
+                <option>Mesa tarde / noche</option>
+                <option>Picoteo en grupo</option>
               </select>
             </div>
 
-            <div class="col-md-6">
-              <label for="personas" class="form-label small text-light">Personas</label>
-              <select class="form-select" id="personas">
-                <option value="2 personas">2 personas</option>
-                <option value="3-4 personas" selected>3-4 personas</option>
-                <option value="5-6 personas">5-6 personas</option>
-                <option value="Más de 6 personas">Más de 6 personas</option>
+            <div class="col-sm-6">
+              <label for="personas" class="form-label">Personas</label>
+              <select class="form-select bg-dark text-light border-secondary" id="personas">
+                <option>2 personas</option>
+                <option selected>4 personas</option>
+                <option>6 o más</option>
               </select>
-            </div>
-
-            <div class="col-12">
-              <label for="notas" class="form-label small text-light">Preferencias o comentarios (opcional)</label>
-              <textarea class="form-control" id="notas" rows="3" placeholder="Si preferís barra o mesa, hora aproximada de llegada o algún aviso..."></textarea>
-            </div>
-
-            <div class="col-12 pt-2">
-              <button type="submit" class="btn btn-dorado px-4 py-2">Enviar solicitud</button>
             </div>
           </div>
+
+          <div class="mb-4">
+            <label for="notas" class="form-label">Nota rápida (opcional)</label>
+            <textarea class="form-control bg-dark text-light border-secondary" id="notas" rows="2" placeholder="Hora aproximada o si preferís barra o mesa"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-dorado w-100">Confirmar reserva</button>
         </form>
-
-        <div id="avisoConfirmacion" class="alert mt-4 mb-0 d-none border border-warning" style="background-color: #161513; color: var(--texto-claro);"></div>
-      </div>
-    </div>
-    
-    <div class="col-lg-5">
-      <div class="seccion-oscura p-4 p-md-5 rounded border border-secondary h-100 d-flex flex-column justify-content-between">
-        <div>
-          <h2 class="h4 texto-dorado mb-3">Antes de venir</h2>
-          <p class="small text-light mb-4">
-            Nos tienes en Calle del Laurel, 14. Aquí reunimos lo esencial para que tu reserva salga redonda sin repetir lo que ya sabes:
-          </p>
-
-          <ul class="list-group list-group-flush bg-transparent mb-4">
-            <li class="list-group-item bg-dark text-light border-secondary py-2">
-              <span class="texto-dorado">Nochevieja:</span> plazas asignadas por orden de llegada y confirmación hasta completar aforo.
-            </li>
-            <li class="list-group-item bg-dark text-light border-secondary py-2">
-              <span class="texto-dorado">Cortesía de mesa:</span> guardamos tu sitio unos minutos; si se complica el camino, avísanos.
-            </li>
-            <li class="list-group-item bg-dark text-light border-secondary py-2">
-              <span class="texto-dorado">Grupos:</span> para mesas grandes o picoteo compartido, mejor pedirlo con margen.
-            </li>
-          </ul>
-        </div>
-
-        <div class="p-3 rounded border border-secondary" style="background-color: #161513;">
-          <div class="small texto-dorado mb-1">Consejo rápido</div>
-          <p class="small text-light mb-0">
-            Si venís en grupo para las campanadas, indica en comentarios si preferís zona de barra o mesa.
-          </p>
-        </div>
       </div>
     </div>
   </div>
 </main>
 
 <footer class="bg-dark text-center py-4 mt-5 border-top border-secondary">
-  <p class="mb-0">La Birra del Sur · Calle del Laurel, 14 · Abierto todos los días</p>
+  <p class="mb-0">La Birra del Sur · Calle del Laurel, 14 </p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  const formReserva = document.getElementById('formReserva');
-  const avisoConfirmacion = document.getElementById('avisoConfirmacion');
-
-  formReserva.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    const nombre = document.getElementById('nombre').value.trim();
-    const contacto = document.getElementById('contacto').value.trim();
-    const plan = document.getElementById('plan').value;
-    const personas = document.getElementById('personas').value;
-
-    if (!nombre || !contacto) {
-      avisoConfirmacion.classList.remove('d-none');
-      avisoConfirmacion.classList.add('border-danger');
-      avisoConfirmacion.classList.remove('border-warning');
-      avisoConfirmacion.textContent = 'Completa al menos tu nombre y un teléfono o correo para que podamos responderte.';
-      return;
-    }
-
-    avisoConfirmacion.classList.remove('d-none', 'border-danger');
-    avisoConfirmacion.classList.add('border-warning');
-    avisoConfirmacion.textContent = `Solicitud anotada para ${nombre} (${personas} · ${plan}). Te confirmaremos por ${contacto}.`;
-    formReserva.reset();
-  });
-</script>
 </body>
 </html>
