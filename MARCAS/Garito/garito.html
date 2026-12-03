@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Garito — La Birra del Sur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Lato|Montserrat" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+
+  <style>
+  :root {
+    --fondo-oscuro: #161513;
+    --fondo-seccion: #22201c;
+    --dorado: #e0b341;
+    --texto-claro: #f4f1ea;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--fondo-oscuro);
+    color: var(--texto-claro);
+  }
+
+  h1, h2, h3, h4, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 2px;
+  }
+
+  .seccion-oscura {
+    background-color: var(--fondo-seccion);
+  }
+
+  .texto-dorado {
+    color: var(--dorado);
+  }
+
+  .btn-dorado {
+    background-color: var(--dorado);
+    color: #161513;
+    font-weight: 700;
+    border: none;
+  }
+
+  .btn-dorado:hover {
+    background-color: #f0c75e;
+    color: #161513;
+  }
+
+  .img-local {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  .img-equipo {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .img-local {
+      height: 220px;
+    }
+    .img-equipo {
+      height: 150px;
+    }
+  }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top border-bottom border-secondary">
+  <div class="container">
+    <a class="navbar-brand texto-dorado fw-bold" href="index.html">LA BIRRA DEL SUR</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link active" href="garito.html">El Garito</a></li>
+        <li class="nav-item"><a class="nav-link" href="carta.html">Carta</a></li>
+        <li class="nav-item"><a class="nav-link" href="nochevieja.html">Nochevieja</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservas.html">Reservas</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-5">
+  <h1 class="text-center texto-dorado mb-3">CÓMO ES EL GARITO</h1>
+  <p class="text-center text-light mx-auto mb-5" style="max-width: 720px;">
+    Un rincón de barrio con luz tenue, taburetes altos y grifos siempre fríos. El sitio al que vienes por una caña rápida y te acabas quedando hasta el cierre.
+  </p>
+
+  <div class="row g-4 align-items-stretch mb-5">
+    <div class="col-md-6">
+      <img src="fotos/interior_garito.png" class="rounded border border-secondary img-local" alt="Interior del bar con barra y luces cálidas">
+    </div>
+    <div class="col-md-6 d-flex flex-column justify-content-center seccion-oscura p-4 rounded border border-secondary">
+      <h2 class="h4 texto-dorado mb-2">Ambiente y horarios</h2>
+      <p class="text-light small mb-3">Madera oscura, brillo ámbar en la barra y buena música de fondo para charlar a gusto antes de que arranque la noche.</p>
+      <ul class="list-group list-group-flush bg-transparent">
+        <li class="list-group-item bg-dark text-light border-secondary py-2"><span class="texto-dorado">Lunes a jueves:</span> 17:00 – 01:00</li>
+        <li class="list-group-item bg-dark text-light border-secondary py-2"><span class="texto-dorado">Viernes y sábados:</span> 17:00 – 03:00</li>
+        <li class="list-group-item bg-dark text-light border-secondary py-2"><span class="texto-dorado">31 de diciembre:</span> Desde las 21:30 hasta el amanecer</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="h4 texto-dorado text-center mb-4">Quienes están detrás de la barra</h2>
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <div class="seccion-oscura rounded border border-secondary h-100 overflow-hidden d-flex flex-column">
+        <img src="fotos/Javi.png" class="img-equipo border-bottom border-secondary" alt="Javi sirviendo cerveza en barra">
+        <div class="p-3">
+          <span class="badge bg-dark text-warning border border-warning px-3 py-1 mb-2">Barra y Grifos</span>
+          <h3 class="h6 texto-dorado">Javi</h3>
+          <p class="small text-light mb-0">Pincha cada barril a su temperatura y te recomienda birra según lo que te guste.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="seccion-oscura rounded border border-secondary h-100 overflow-hidden d-flex flex-column">
+        <img src="fotos/Marta.png" class="img-equipo border-bottom border-secondary" alt="Marta preparando raciones en cocina">
+        <div class="p-3">
+          <span class="badge bg-dark text-warning border border-warning px-3 py-1 mb-2">Cocina y Picoteo</span>
+          <h3 class="h6 texto-dorado">Marta</h3>
+          <p class="small text-light mb-0">Nachos, tablas y raciones calientes para aguantar bien toda la noche.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="seccion-oscura rounded border border-secondary h-100 overflow-hidden d-flex flex-column">
+        <img src="fotos/Kike.png" class="img-equipo border-bottom border-secondary" alt="DJ Kike pinchando en cabina">
+        <div class="p-3">
+          <span class="badge bg-dark text-warning border border-warning px-3 py-1 mb-2">Cabina</span>
+          <h3 class="h6 texto-dorado">DJ Kike</h3>
+          <p class="small text-light mb-0">Clásicos de los 90/2000, indie, funk y temazos de fiesta para Fin de Año.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-4 seccion-oscura rounded border border-secondary mt-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <div>
+      <h4 class="h5 texto-dorado mb-1">¿Te pasas a probar una pinta?</h4>
+      <p class="text-light mb-0">Nos vemos en Calle del Laurel, 14 · Cerveza tirada con mimo, buen rollo y todo listo para despedir el año.</p>
+    </div>
+    <a href="reservas.html" class="btn btn-dorado px-4">Reservar sitio</a>
+  </div>
+</main>
+
+<footer class="bg-dark text-center py-4 border-top border-secondary">
+  <p class="mb-0">La Birra del Sur · Calle del Laurel, 14</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
